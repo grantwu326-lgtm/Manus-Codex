@@ -1,0 +1,27 @@
+name: 检查协作规则
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-contract:
+    name: 检查协作规则文件
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 读取仓库文件
+        uses: actions/checkout@v4
+
+      - name: 确认三份协作规则文件都存在
+        run: |
+          test -f AGENTS.md
+          test -f .github/ISSUE_TEMPLATE/feature.md
+          test -f .github/pull_request_template.md
+
+      - name: 显示检查结果
+        run: echo "协作规则文件检查通过。"
